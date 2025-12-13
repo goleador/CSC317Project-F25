@@ -20,6 +20,9 @@ const { pool } = require('./config/database');
 const indexRoutes = require('./routes/index');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/user');
+// New routes
+const budgetRouter = require('./routes/budget');
+const transactionRouter = require('./routes/transaction');
 
 // Import custom middleware
 const { setLocals } = require('./middlewares/locals');
@@ -27,6 +30,8 @@ const { handleErrors } = require('./middlewares/error-handler');
 
 // Initialize Express app
 const app = express();
+// Tell Express it's behind a proxy (Render/Cloudflare), so secure cookies work
+app.set('trust proxy', 1);
 
 // Test database connection on startup
 if (process.env.DATABASE_URL) {
@@ -43,8 +48,11 @@ if (process.env.DATABASE_URL) {
 
 // Configure Express
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// data parsed as simple key-value pairs
+app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static('public'));
+
 
 // Set up EJS view engine
 app.set('view engine', 'ejs');
@@ -110,6 +118,9 @@ app.use(setLocals);
 app.use('/', indexRoutes);
 app.use('/auth', authRoutes);
 app.use('/user', userRoutes);
+// new routes
+app.use('/', budgetRouter);
+app.use('/', transactionRouter);
 
 // Error handling middleware
 app.use(handleErrors);

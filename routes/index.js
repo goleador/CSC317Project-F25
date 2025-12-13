@@ -9,7 +9,7 @@ const router = express.Router();
 router.get('/', (req, res) => {
   res.render('index', { 
     title: 'Home',
-    message: 'Welcome to the Authentication Template'
+    message: 'Welcome to the Budget Planner'
   });
 });
 
@@ -20,5 +20,8 @@ router.get('/about', (req, res) => {
     message: 'Learn about this application'
   });
 });
+
+
+
 
 module.exports = router;

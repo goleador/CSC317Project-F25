@@ -1,0 +1,147 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  /* Updated: Soft yellow background */
+  background-color: #FFF5E1; 
+  color: #333;
+}
+
+header {
+  /* Updated: Vibrant orange header background */
+  background-color: #FF9900;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 15px;
+}
+
+.budget-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+section {
+  /* Updated: Lighter section background */
+  background: #FFF5E1;
+  border: 1px solid #FFCC00;
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+/* Updated: Added text-align center to income-section */
+.income-section {
+  text-align: center;
+  /* Updated: Lighter section background */
+  background: #FFF5E1;
+  border: 1px solid #FFCC00;
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box;
+  border-radius: 8px;
+}
+
+button {
+  /* Updated: Orange button background */
+  background-color: #FF9900;
+  color: #FFFFFF;
+  border: none;
+  padding: 8px 15px;
+  cursor: pointer;
+  border-radius: 4px;
+  /* Added margin for spacing around buttons */
+  margin: 5px; 
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 10px 20px;
+  border-bottom: 2px solid #ddd;
+  /* Updated: Darker orange/brown base */
+  background-color: #A0522D;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-home {
+  position: absolute;
+  left: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  /* Updated: Bright yellow link color */
+   color: #FFCC00;
+}
+
+.nav-home:hover {
+  text-decoration: underline;
+}
+
+.navbar h1 {
+  margin: 0;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+/* Updated: Added text-align center to expense-inputs */
+.expense-inputs {
+    text-align: center; 
+}
+
+/* Added margin to inputs and select for better spacing when centered */
+input, select {
+    margin: 5px;
+}
+
+/* Removes bullet points */
+main ul {
+  list-style-type: none;
+  padding-left: 0; /* Ensures the list items align with other content */
+}
+
+/* make the list items look cleaner */
+main ul li {
+  display: flex;
+  justify-content: space-between; /* Pushes the edit/delete buttons to the right */
+  padding: 8px 0;
+  border-bottom: 1px solid #FFCC00; /* Use your existing border color */
+  align-items: center;
+}
+
+/* Style for the edit/delete*/
+main ul li a {
+  margin-right: 10px;
+  color: #A0522D; /* Use your existing navbar color for links */
+  text-decoration: none;
+  font-size: 0.9em;
+}
+
+main ul li button {
+  /* Inherit your existing button styles*/
+  background-color: #DB4437; /* A distinct red for delete actions */
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
